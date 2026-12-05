@@ -3,11 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello</title>
+    <meta
+      name="description"
+      content="«Неправда» — сатирическая лента вымышленных новостей. Все совпадения случайны."
+    />
+    <title>Неправда — новости, которых не было</title>
     <style>
       :root {
-        color-scheme: dark;
+        color-scheme: light;
         font-family: Inter, Arial, sans-serif;
+        color: #20201e;
+        background: #f7f5f0;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
       }
 
       * {
@@ -15,72 +23,254 @@
       }
 
       body {
-        min-height: 100vh;
+        min-width: 320px;
         margin: 0;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        background:
-          radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.35), transparent 30rem),
-          radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.25), transparent 28rem),
-          #09090b;
-        color: #fafafa;
       }
 
-      main {
-        position: relative;
-        width: min(680px, calc(100% - 40px));
-        padding: 56px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 28px;
-        background: rgba(24, 24, 27, 0.72);
-        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-        backdrop-filter: blur(18px);
-        text-align: center;
+      a {
+        color: inherit;
       }
 
-      .wave {
-        display: block;
-        margin-bottom: 8px;
-        font-size: 72px;
-        animation: wave 1.8s ease-in-out infinite;
-        transform-origin: 70% 70%;
+      .topbar {
+        border-bottom: 1px solid #e6e2d9;
+        background: #fffefa;
+      }
+
+      .topbar-inner,
+      main,
+      footer {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 76px;
+      }
+
+      .brand {
+        color: #c6402c;
+        font-family: Georgia, serif;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        text-decoration: none;
+      }
+
+      .edition {
+        color: #6d6a64;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .notice {
+        margin: 24px 0 42px;
+        padding: 14px 18px;
+        border-left: 4px solid #d84a32;
+        background: #fff0e8;
+        color: #73301f;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
       }
 
       h1 {
         margin: 0;
-        font-size: clamp(48px, 10vw, 88px);
-        line-height: 1;
-        letter-spacing: -0.06em;
+        font-family: Georgia, serif;
+        font-size: clamp(30px, 5vw, 44px);
+        letter-spacing: -1.5px;
       }
 
-      p {
-        margin: 18px 0 0;
-        color: #a1a1aa;
-        font-size: 20px;
+      .section-heading p {
+        margin: 0;
+        color: #77736c;
+        font-size: 14px;
       }
 
-      @keyframes wave {
-        0%, 60%, 100% { transform: rotate(0deg); }
-        10% { transform: rotate(14deg); }
-        20% { transform: rotate(-8deg); }
-        30% { transform: rotate(14deg); }
-        40% { transform: rotate(-4deg); }
-        50% { transform: rotate(10deg); }
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        padding-bottom: 52px;
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .wave {
-          animation: none;
+      .story {
+        overflow: hidden;
+        border: 1px solid #e9e5dd;
+        border-radius: 12px;
+        background: #fffefa;
+        box-shadow: 0 4px 16px rgb(43 37 25 / 5%);
+      }
+
+      .story img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #e7e2d9;
+      }
+
+      .story-copy {
+        padding: 18px 20px 20px;
+      }
+
+      .category {
+        margin: 0 0 8px;
+        color: #c6402c;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 0;
+        font-family: Georgia, serif;
+        font-size: clamp(20px, 3vw, 25px);
+        line-height: 1.22;
+      }
+
+      .story-copy > p:last-child {
+        margin: 10px 0 0;
+        color: #69665f;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      footer {
+        padding: 18px 0 28px;
+        border-top: 1px solid #e6e2d9;
+        color: #77736c;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 650px) {
+        .topbar-inner,
+        main,
+        footer {
+          width: min(100% - 28px, 520px);
+        }
+
+        .topbar-inner {
+          min-height: 66px;
+        }
+
+        .brand {
+          font-size: 30px;
+        }
+
+        .edition {
+          font-size: 10px;
+          text-align: right;
+        }
+
+        .notice {
+          margin: 18px 0 32px;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .news-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding-bottom: 36px;
         }
       }
     </style>
   </head>
   <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#" aria-label="Неправда — на главную">НЕПРАВДА</a>
+        <span class="edition">Сатирическая редакция</span>
+      </div>
+    </header>
+
     <main>
-      <span class="wave" aria-hidden="true">&#128075;</span>
-      <h1>Hello!</h1>
-      <p>Рад видеть тебя здесь.</p>
+      <p class="notice">
+        Внимание: это сатирический сайт. Все новости ниже вымышлены и созданы
+        исключительно для развлечения — не принимайте их за реальные события.
+      </p>
+
+      <div class="section-heading">
+        <h1>Новости, которых не было</h1>
+        <p>Свежие выдумки нашей редакции</p>
+      </div>
+
+      <section class="news-grid" aria-label="Вымышленные новости">
+        <article class="story">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+            alt="Горный пейзаж под облачным небом"
+            loading="lazy"
+          />
+          <div class="story-copy">
+            <p class="category">Наука · вымысел</p>
+            <h2>Учёные обнаружили гору, которая каждое утро переезжает на новое место</h2>
+            <p>По словам исследователей, гора просто ищет вид получше. Источник фото: Unsplash.</p>
+          </div>
+        </article>
+
+        <article class="story">
+          <img
+            src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85"
+            alt="Кот внимательно смотрит в камеру"
+            loading="lazy"
+          />
+          <div class="story-copy">
+            <p class="category">Город · вымысел</p>
+            <h2>Кот назначен главным по расписанию сна в городском департаменте</h2>
+            <p>Первым распоряжением он перенёс все совещания на время после дневного сна. Источник фото: Unsplash.</p>
+          </div>
+        </article>
+
+        <article class="story">
+          <img
+            src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85"
+            alt="Дорога среди зелёных холмов"
+            loading="lazy"
+          />
+          <div class="story-copy">
+            <p class="category">Путешествия · вымысел</p>
+            <h2>Новая дорога приводит прямо туда, куда водитель собирался с самого начала</h2>
+            <p>Навигаторы уже назвали открытие слишком хорошим, чтобы быть правдой. Источник фото: Unsplash.</p>
+          </div>
+        </article>
+
+        <article class="story">
+          <img
+            src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1000&q=85"
+            alt="Открытая книга на столе"
+            loading="lazy"
+          />
+          <div class="story-copy">
+            <p class="category">Культура · вымысел</p>
+            <h2>Книга сама дочитала себя и попросила читателя не рассказывать концовку</h2>
+            <p>Редакция обещает проверить эту историю после того, как дочитает первую главу. Источник фото: Unsplash.</p>
+          </div>
+        </article>
+      </section>
     </main>
+
+    <footer>
+      Все материалы на сайте — художественный вымысел и сатира. Фотографии:
+      <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>.
+    </footer>
   </body>
 </html>
