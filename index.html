@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.35), transparent 30rem),
+          radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.25), transparent 28rem),
+          #09090b;
+        color: #fafafa;
+      }
+
+      main {
+        position: relative;
+        width: min(680px, calc(100% - 40px));
+        padding: 56px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        background: rgba(24, 24, 27, 0.72);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(18px);
+        text-align: center;
+      }
+
+      .wave {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 72px;
+        animation: wave 1.8s ease-in-out infinite;
+        transform-origin: 70% 70%;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(48px, 10vw, 88px);
+        line-height: 1;
+        letter-spacing: -0.06em;
+      }
+
+      p {
+        margin: 18px 0 0;
+        color: #a1a1aa;
+        font-size: 20px;
+      }
+
+      @keyframes wave {
+        0%, 60%, 100% { transform: rotate(0deg); }
+        10% { transform: rotate(14deg); }
+        20% { transform: rotate(-8deg); }
+        30% { transform: rotate(14deg); }
+        40% { transform: rotate(-4deg); }
+        50% { transform: rotate(10deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wave {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="wave" aria-hidden="true">&#128075;</span>
+      <h1>Hello!</h1>
+      <p>Рад видеть тебя здесь.</p>
+    </main>
+  </body>
+</html>
